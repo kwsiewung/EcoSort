@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function member(uid) {
+      return request.auth != null && request.auth.uid == uid
+          && request.auth.token.email_verified == true;
+    }
+    match /users/{uid} {
+      allow get, delete: if member(uid);
+      allow create, update: if member(uid)
+          && request.resource.data.keys().hasOnly(['displayName', 'avatar', 'favouriteCategory'])
+          && request.resource.data.displayName is string
+          && request.resource.data.displayName.size() >= 1
+          && request.resource.data.displayName.size() <= 30
+          && request.resource.data.avatar in ['Leaf', 'Plastic', 'Paper', 'Glass', 'Metal', 'Textiles', 'E-waste']
+          && request.resource.data.favouriteCategory in ['', 'Plastic', 'Paper', 'Glass', 'Metal', 'Textiles', 'E-waste'];
+    }
+    match /backups/{uid} {
+      allow delete: if member(uid);
+      function ownsBackup() {
+        return request.auth != null && request.auth.uid == uid
+            && (request.auth.token.firebase.sign_in_provider == 'anonymous' || member(uid));
+      }
+      allow get: if ownsBackup();
+      allow create, update: if ownsBackup()
+        && request.resource.data.keys().hasOnly(['records'])
+        && request.resource.data.records is list
+        && request.resource.data.records.size() <= 200;
+    }
+  }
+}
