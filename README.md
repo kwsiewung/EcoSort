@@ -1,80 +1,286 @@
-# EcoSort
+<div align="center">
 
-EcoSort is a Kotlin and Jetpack Compose Android project for TMT3703. It offers a searchable Waste Guide, nearby centre discovery and recycling records.
+<img src="app/src/main/ic_ecosort-playstore.png" width="112" alt="EcoSort app icon" />
 
-## Run on Android Studio
+# 🌱 EcoSort
 
-1. Extract the ZIP. In Android Studio, select **Open** and choose the EcoSort folder containing `settings.gradle.kts`.
-2. Set **Gradle JDK** to **JDK 17** in **Settings → Build, Execution, Deployment → Build Tools → Gradle**. Install **Android SDK Platform 35** and sync Gradle.
-3. Choose the **app** configuration and an Android 14 / API 34 emulator with Google APIs. Click **Run**.
-4. The first launch opens AccountActivity. Choose **Continue as guest** to access existing local records without signing in. About EcoSort is in My profile.
+### Sort smarter. Recycle better. Live greener.
 
-## Try the Waste Guide
+A mobile recycling companion designed to make responsible waste management easier, more accessible, and part of everyday life.
 
-- Search for **plastic bottle**. Open **Plastic drink bottle** to see its image, material, preparation instructions and orange-bin guidance for Malaysia.
-- Switch **Region** to **Singapore**. The detail shows a blue bin for accepted mixed recyclables. Switch to **Kuching** to see guidance based on the local bin label where a colour has not been verified.
-- Clear the search, select **Metal**, then open **Aluminium drink can**. Choose **Log Metal** to open a record with the Metal category preselected.
-- Search for **broken glass**, **milk carton**, **USB charging cable** and **shirt** to check the alternative routes.
-- On the Malaysia guide, the Paper, Plastic, Metal and Glass categories show the matching common bin illustration. Read each item’s route for exceptions such as plastic film, cookware and broken glass. E-waste and Textiles have their own categories. The Singapore option covers guide information; Nearby Centres uses local centre data.
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Room](https://img.shields.io/badge/Room-Database-287D59?style=flat-square)
+![SDG 12](https://img.shields.io/badge/SDG_12-Responsible_Consumption-BF8B2E?style=flat-square)
 
-## Edit the guide
+[Explore Features](#-key-features) · [Download APK](https://github.com/kwsiewung/EcoSort/releases) · [Getting Started](#-getting-started) · [Architecture](#-system-architecture)
 
-The `WasteGuideActivity.kt` file handles the list, filters and expandable details. The `WasteGuideRepository.kt` file defines all 54 entries and the bin route for each supported region. Thumbnails live in `app/src/main/res/drawable-nodpi/` as Android-compatible WebP files. An entry's `image` property points to its drawable.
+**Universiti Malaysia Sarawak (UNIMAS) · TMT3703 · Android Group Project**
 
-## Email accounts and data ownership
+</div>
 
-Keep the existing application ID, signing key and installation to retain local data. Do not uninstall or clear storage during an upgrade. The original Room database (ecosort.db), profile and reminders preferences and files/photos remain the guest workspace. Members have separate UID-scoped databases, preferences and photo directories. Logging out clears the active session and pauses reminders. The same verified account can reopen its local workspace on this device. Guest records remain visible to all guest users on this device.
+---
 
-The named EcoSortMembers Firebase app uses the existing Firebase project options. The default Firebase app retains the original anonymous identity for existing guest backups. New guests use local storage. A verified member can explicitly copy guest records and available photos. This is a copy, never a move. Duplicate record IDs are skipped. No profile or schedule is transferred.
+## 🌍 About EcoSort
 
-## Firebase setup for the project owner
+EcoSort is a native Android application that helps users identify appropriate recycling routes, record their recycling activities, discover nearby collection points and build sustainable habits through reminders.
 
-1. Use the team's existing app/google-services.json registered for com.ecosort.app. Keep credentials private.
-2. In Firebase Authentication, enable Email/Password and review the verification and reset email templates. Keep legacy anonymous sign-in enabled if guest backups are in use.
-3. Create Cloud Firestore if necessary. Review firestore.rules against the team's live rules before deploying. Merge any other required collection rules. Editing this repository does not publish rules.
-4. Profiles use users/{uid}. After email verification the app attempts to sync display name, avatar and favourite category. Pending local edits retry on a later online login. Passwords go only to Firebase Authentication.
-5. My profile → Cloud backup replaces the account snapshot after confirmation. Restore adds missing IDs only. Backups hold up to 200 records. Photos and notification schedules stay on the current device.
-6. Account deletion requires password reauthentication and confirmation. The cloud documents are removed before the Auth account, then the local member workspace is cleared. These steps are not a single cross-service transaction. Retry if interrupted. This operation does not remotely erase offline copies on other devices or guest originals.
+The project supports **United Nations Sustainable Development Goal 12 — Responsible Consumption and Production**, particularly **Target 12.5**, which focuses on reducing waste through prevention, reduction, recycling and reuse.
 
-## Manual acceptance checklist
+EcoSort combines an illustrated, approachable interface with local data persistence and optional Firebase cloud backup. Its core features can operate without a Firebase connection.
 
-These are manual checks, not passed test results. Use disposable accounts and fictional records.
+## ✨ Key Features
 
-- [ ] Update in place. Open guest mode and compare the old record count, units, photo previews, avatar and favourite with the previous installation.
-- [ ] Check the landing page, login and registration at normal and large font sizes. Open the keyboard and scroll to every action.
-- [ ] Try a blank name, malformed email, short password, mismatched passwords, duplicate email, wrong password and offline submission. Verify retry and password visibility.
-- [ ] Create account A. Choose an avatar, try continuing without verification, resend the email and complete verification from the inbox.
-- [ ] Decline guest import and check that A starts with its own records. Copy guest records later from My profile. Repeat and verify no duplicate IDs. Guest photos and originals must remain unchanged.
-- [ ] Edit A's profile. Check sync, sign out, restart and sign back in. Verify automatic login on subsequent cold launch.
-- [ ] Add one fictional photo record to A. Test History filtering and backup/restore with test data only.
-- [ ] Enable a test reminder for A. Sign out, check Back cannot reopen A, and verify B does not see A's data or receive its reminders. Verify B's backup is separate.
-- [ ] Check password reset email, then change password using the current password. Check old credentials fail and new credentials work.
-- [ ] Verify guest mode after sign-out still shows the original records. Switch back to A and check saved reminders and photos.
-- [ ] On a disposable account only, cancel deletion, try a wrong password, then confirm permanent deletion. Check the account and its cloud documents are removed. Check other users and guest records are intact.
+| Feature | Description |
+| :--- | :--- |
+| 🏠 **Home** | Illustrated welcome experience, sustainability information and quick navigation. |
+| ♻️ **Waste Guide** | Search and filter 54 waste entries with preparation instructions, material categories and collection guidance for Malaysia, Kuching and Singapore. |
+| 📍 **Nearby Centres** | GPS or manual location search with straight-line distance estimates to sample recycling centres. |
+| 📸 **Recycling Records** | Create, edit and delete records, select categories and units, and attach photos using the camera or photo picker. |
+| 📊 **Recycling History** | Review recorded activities, quantities and recycling totals. |
+| 🔔 **Smart Reminders** | Schedule daily or weekly notifications and send a test notification. |
+| 👤 **Personal Profile** | Customise nickname, avatar and favourite recycling category. |
+| ☁️ **Cloud Backup & Restore** | Back up and restore recycling record data using Firebase Anonymous Authentication and Cloud Firestore. |
 
-## Before user evaluation and submission
+## 🎨 User Interface & Experience
 
-- Nearby Centres still uses fictional sample centres. Replace them with verified locations and accepted materials before participant testing. Test location permission, location failure, local CRUD and the camera on your target device.
-- Build an installable APK and a signed release bundle, and verify the APK on a clean API 34 emulator. Add your group's Git repository URL to this README.
-- Each group member should review, implement and commit their own contribution. Document generated assets and AI assistance in the report.
+EcoSort uses a nature-inspired visual identity with illustrated clay-style assets, rounded content cards, colour-coded recycling routes and a friendly mascot. The redesigned interface prioritises readability, consistent navigation and clear action controls.
 
-## Guidance sources
+- Six primary destinations: Home, Guide, Centres, Add, History and Profile.
+- Illustrated waste categories and collection routes.
+- Visible text labels alongside recycling colours.
+- Consistent buttons, feedback messages and confirmation dialogs.
+- Profile avatar previews and accessible interaction cues.
 
-- [Malaysia KKR guide, page 49](https://www.kkr.gov.my/sites/default/files/2023-09/BUKU-PANDUAN-LATEST-2023.pdf#page=49)
-- [Singapore NEA recycling FAQs](https://www.nea.gov.sg/docs/default-source/our-services/waste-management/recycling-faqs.pdf)
-- [Malaysia DOE household e-waste collection guidance](https://ewaste.doe.gov.my/about/where-can-i-discharge-recycle-e-waste/)
+<!-- APP SCREENSHOT GALLERY
+Add real screenshots to docs/screenshots/ before uncommenting this section.
 
-## Navigation and location
+## 📱 App Screenshots
 
-The bottom bar links Home, Guide, Log, Centres and History. The home avatar opens My profile. In Nearby centres, use the device location or enter Kuching for the offline demo. Other searches depend on Android geocoding. Distances are straight-line estimates.
+| Home | Waste Guide | Nearby Centres |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="230" /> | <img src="docs/screenshots/guide.png" width="230" /> | <img src="docs/screenshots/centres.png" width="230" /> |
 
-## Recycling Reminders (scheduled notifications)
+| Add Record | History | Profile |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/add-record.png" width="230" /> | <img src="docs/screenshots/history.png" width="230" /> | <img src="docs/screenshots/profile.png" width="230" /> |
 
-Open **Profile → Recycling Reminders** (`RemindersActivity`). Turn reminders on, pick Daily or Weekly, a day and a time, then tap **Save changes**.
+| Recycling Reminders | Waste Details | Edit Profile |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/reminders.png" width="230" /> | <img src="docs/screenshots/waste-details.png" width="230" /> | <img src="docs/screenshots/edit-profile.png" width="230" /> |
+-->
 
-- `ReminderScheduler` uses **WorkManager** (`work-runtime-ktx` 2.9.1) to schedule a repeating `ReminderWorker`. It keeps running when the app is closed and survives a reboot.
-- `ReminderWorker` reads the Room records, builds a message with `ReminderMessages` (no records, 3+ days since the last record, or a count of records in the last 7 days) and posts it on the `recycling_reminders` channel. Tapping it opens Add Record.
-- Android 13+ asks for the `POST_NOTIFICATIONS` permission when you save with reminders on. If it is declined, the screen explains and links to the system notification settings.
-- **Send Test Notification** runs the same worker once so you can demonstrate it without waiting.
-- Settings are stored in per-workspace SharedPreferences and validated before saving (time must be HH:mm).
-- Known limits: WorkManager timing is approximate (Doze and battery saver can delay it by minutes) and a force-stopped app does not deliver reminders until it is opened again.
+## 🛠️ Technology Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Programming language | Kotlin |
+| UI framework | Jetpack Compose, Material 3 |
+| Local database | Room 2.6.1 |
+| Local preferences | SharedPreferences |
+| Cloud database | Firebase Cloud Firestore |
+| Authentication | Firebase Anonymous Authentication |
+| Background tasks | Android WorkManager 2.9.1 |
+| Location | Google Play Services Location, Android Geocoder |
+| Asynchronous operations | Kotlin Coroutines |
+| Build system | Gradle Kotlin DSL, KSP |
+| Development environment | Android Studio, JDK 17 |
+| Android compatibility | Minimum API 26 · Target API 34 · Compile API 35 |
+
+## 🏗️ System Architecture
+
+The application uses Activity-based Compose screens, shared UI components and dedicated data-access classes. Local storage supports everyday use, while Firebase provides optional record backup.
+
+```mermaid
+flowchart TD
+    U[User] --> UI[Jetpack Compose Activities]
+    UI --> G[Waste Guide Repository]
+    UI --> P[User Profile Repository]
+    UI --> R[Recycling Record Logic]
+    UI --> L[Location Tracker]
+    UI --> W[Reminder Scheduler]
+    G --> D[Local Waste Guide Data]
+    P --> S[SharedPreferences]
+    R --> DB[(Room Database)]
+    R --> PH[Local Photo Storage]
+    R --> B[Cloud Backup and Restore]
+    B --> A[Firebase Anonymous Auth]
+    B --> F[(Cloud Firestore)]
+    L --> GPS[GPS / Android Geocoder]
+    W --> WM[WorkManager]
+    WM --> N[Android Notifications]
+    WM --> DB
+```
+
+### Data Storage
+
+| Data | Storage |
+| :--- | :--- |
+| Waste guide entries | Local repository |
+| Recycling records | Room database |
+| Attached photos | Local device storage |
+| Profile and reminder settings | SharedPreferences |
+| Record backup snapshot | Cloud Firestore |
+
+## 📂 Project Structure
+
+```text
+EcoSort/
+├── app/
+│   ├── build.gradle.kts
+│   ├── google-services.json         # Local Firebase configuration (optional)
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/ecosort/app/
+│       │   ├── WelcomeActivity.kt
+│       │   ├── WasteGuideActivity.kt
+│       │   ├── WasteGuideRepository.kt
+│       │   ├── NearbyCentresActivity.kt
+│       │   ├── AddRecordActivity.kt
+│       │   ├── RecyclingHistoryActivity.kt
+│       │   ├── ProfileActivity.kt
+│       │   ├── UserProfileRepository.kt
+│       │   ├── EcoProfile.kt
+│       │   ├── Records.kt
+│       │   ├── RecordOptions.kt
+│       │   ├── RemindersActivity.kt
+│       │   ├── ReminderScheduler.kt
+│       │   ├── EcoDesign.kt
+│       │   └── Screens.kt
+│       └── res/                    # Icons, illustrations and resources
+├── gradle/wrapper/
+├── firestore.rules
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradlew
+├── gradlew.bat
+└── README.md
+```
+
+## 📥 Download & Installation
+
+Visit the [GitHub Releases page](https://github.com/kwsiewung/EcoSort/releases) to check for an available APK.
+
+1. Download the APK attachment from a published release.
+2. Transfer it to an Android device running Android 8.0 or later.
+3. Open the APK and allow installation from the trusted source if prompted.
+4. Install and launch EcoSort.
+
+If no APK has been published yet, build the application using the instructions below.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Android Studio
+- JDK 17
+- Android SDK Platform 35
+- Android device or emulator (API 26 or later; API 34 with Google APIs recommended for testing)
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/kwsiewung/EcoSort.git
+cd EcoSort
+```
+
+### 2. Open and run
+
+Open the project root in Android Studio, set the Gradle JDK to 17, sync Gradle, select the `app` configuration and run it on an emulator or connected device.
+
+### 3. Build a debug APK
+
+Windows:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+macOS / Linux:
+
+```bash
+bash gradlew assembleDebug
+```
+
+Output: `app/build/outputs/apk/debug/app-debug.apk`
+
+## ☁️ Firebase Configuration
+
+Firebase is optional for local features but required for cloud backup and restore.
+
+1. Create or open a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Register an Android app with package name `com.ecosort.app`.
+3. Download `google-services.json` and place it inside `app`.
+4. Enable Anonymous Authentication and create a Cloud Firestore database.
+5. Review and publish the included `firestore.rules` to restrict backup access to the authenticated owner.
+6. Sync Gradle and rebuild the application.
+
+> [!NOTE]
+> Never commit Firebase Admin SDK service-account keys, signing keys or private credentials. The Android client configuration is not an Admin SDK private key; follow the team's configuration-sharing policy. Firestore security depends on authentication and correctly deployed security rules.
+
+### Backup behaviour
+
+- Backup replaces the previous cloud snapshot after confirmation and supports up to 200 records.
+- Restore inserts missing record IDs.
+- Attached photos and profile preferences remain local.
+- Anonymous authentication does not guarantee recovery across reinstalls or different devices.
+
+## 🧪 Testing Checklist
+
+Use this checklist to validate a fresh build before submission or release.
+
+- [ ] Launch the app and navigate through all six main destinations.
+- [ ] Search for a plastic bottle and switch between regional waste guidance.
+- [ ] Create, edit and delete a fictional recycling record.
+- [ ] Test camera and photo picker access.
+- [ ] Test location permission, manual location and location failure.
+- [ ] Edit and save a profile, then reopen the app.
+- [ ] Schedule a reminder and send a test notification.
+- [ ] Verify Firebase backup and restore using fictional records.
+- [ ] Check offline behaviour and error feedback.
+- [ ] Install the APK on a clean test device.
+
+## 🚧 Current Limitations & Future Improvements
+
+EcoSort is an academic project and is not presented as a production-verified recycling service.
+
+| Current limitation | Potential improvement |
+| :--- | :--- |
+| Nearby Centres uses fictional sample locations. | Replace with verified collection points and accepted materials. |
+| Distances are straight-line estimates. | Add map navigation and route-based distances. |
+| Regional recycling guidance may vary by collection provider. | Maintain verified, regularly updated local guidance. |
+| Backup excludes local photos and profile settings. | Explore authenticated cross-device sync and media backup. |
+| WorkManager reminders may be delayed by system battery restrictions. | Improve scheduling feedback and device-specific testing. |
+
+## 🤝 Team & Development
+
+Developed as a collaborative TMT3703 project at Universiti Malaysia Sarawak (UNIMAS).
+
+<!-- Add confirmed team members, roles and GitHub profile links here. Do not publish student IDs or personal contact details without permission. -->
+
+Contributions can be explored through the [commit history](https://github.com/kwsiewung/EcoSort/commits/main/) and [contributors page](https://github.com/kwsiewung/EcoSort/graphs/contributors).
+
+For ongoing team development, use feature branches and pull requests to review changes before merging into the stable branch.
+
+## 📚 Recycling Guidance & References
+
+- [Malaysia KKR guide — page 49](https://www.kkr.gov.my/sites/default/files/2023-09/BUKU-PANDUAN-LATEST-2023.pdf#page=49)
+- [Singapore NEA — Recycling FAQs](https://www.nea.gov.sg/docs/default-source/our-services/waste-management/recycling-faqs.pdf)
+- [Malaysia DOE — Household e-waste collection guidance](https://ewaste.doe.gov.my/about/where-can-i-discharge-recycle-e-waste/)
+- [Pekan Municipal Council — Recycling FAQ](https://mpp.gov.my/en/soalan-lazim/)
+- [United Nations — Sustainable Development Goal 12](https://sdgs.un.org/goals/goal12)
+
+Always follow the accepted-material labels and instructions of the actual collection point.
+
+---
+
+<div align="center">
+
+**Small actions today. A greener tomorrow.** 🌱
+
+EcoSort · Built for a more sustainable future
+
+</div>
