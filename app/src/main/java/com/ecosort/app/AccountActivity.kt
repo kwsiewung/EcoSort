@@ -56,7 +56,12 @@ internal fun SecretField(label: String, value: String, enabled: Boolean, update:
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         visualTransformation = if (show) VisualTransformation.None else PasswordVisualTransformation(),
         trailingIcon = {
-            TextButton(onClick = { show = !show }, enabled = enabled) { Text(if (show) "Hide" else "Show") }
+            IconButton(onClick = { show = !show }, enabled = enabled) {
+                Icon(
+                    painter = painterResource(if (show) R.drawable.ic_visibility_off else R.drawable.ic_visibility),
+                    contentDescription = if (show) "Hide password" else "Show password"
+                )
+            }
         })
 }
 
@@ -313,7 +318,7 @@ class AccountActivity : ComponentActivity() {
                     Caption("Guest records stay on this device and are visible to anyone using guest mode.")
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        MaterialImage(if (page == Entry.Register) avatar else "Leaf", Modifier.size(68.dp))
+                        ProfileAvatar(if (page == Entry.Register) avatar else "Leaf", Modifier.size(68.dp))
                         Column(Modifier.weight(1f)) {
                             Text(page.title, style = Eco.fonts.headlineMedium, color = Eco.pine)
                             Caption(page.subtitle)
@@ -323,7 +328,7 @@ class AccountActivity : ComponentActivity() {
                         if (page == Entry.Register) {
                             EcoField(name, { name = it }, { Text("Display name") }, Modifier.fillMaxWidth(),
                                 singleLine = true, enabled = !busy)
-                            if (!busy) RecordChoice("Avatar", avatar, listOf("Leaf") + categories) { avatar = it }
+                            if (!busy) AvatarChoice(avatar) { avatar = it }
                         }
                         if (page != Entry.Verify) {
                             EcoField(email, { email = it; notice = ""; error = "" }, { Text("Email address") }, Modifier.fillMaxWidth(),

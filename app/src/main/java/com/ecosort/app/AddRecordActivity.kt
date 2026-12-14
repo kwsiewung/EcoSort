@@ -258,9 +258,18 @@ class AddRecordActivity : EcoActivity() {
                             UnitPicker(category, unit) { manual = true; switchUnit(it) }
                             QuantityInput(quantity, unit, enabled = !saving, onChange = { quantity = it; manual = true })
                             quantityIssue?.let { FieldError(it) }
-                            OutlinedButton(onClick = { pickDate(date) { date = it } }, enabled = !saving,
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = Eco.control) {
-                                Text("Date", color = Eco.grey)
+                            OutlinedButton(
+                                onClick = { pickDate(date) { date = it } },
+                                enabled = !saving,
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                                shape = Eco.control,
+                                border = BorderStroke(1.dp, Eco.sage),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    containerColor = Eco.mint,
+                                    contentColor = Eco.pine
+                                )
+                            ) {
+                                Text("Date", color = Eco.pine)
                                 Spacer(Modifier.weight(1f))
                                 ActionLabel(R.drawable.ic_calendar, displayDate(date))
                             }
@@ -371,18 +380,19 @@ internal fun RecordChoice(
     val material = itemCategory.ifBlank { selected }
     val (ink, tint) = Eco.tint(material)
     Surface(onClick = { open = true }, modifier = modifier.heightIn(min = 60.dp),
-        shape = Eco.control, border = BorderStroke(1.dp, if (hero) ink else Eco.grey.copy(alpha = .78f)),
-        color = if (hero) tint else Eco.white) {
+        shape = Eco.control, border = BorderStroke(1.dp, ink.copy(alpha = 0.35f)),
+        color = tint) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (hero && selected.isBlank()) Image(painterResource(R.drawable.welcome_earth_hug), null, Modifier.size(64.dp).clip(Eco.control))
             else if (label == "Item" && selected.startsWith("General ")) Icon(painterResource(R.drawable.action_search), null, tint = ink)
+            else if (label == "Avatar") ProfileAvatar(selected, Modifier.size(40.dp))
             else if (artwork && (material in categories || material == "Leaf"))
                 MaterialImage(material, Modifier.size(if (hero) 64.dp else 40.dp), if (label == "Item") selected else "")
             else if (icon != null) Icon(painterResource(icon), null, tint = Eco.forest, modifier = Modifier.size(20.dp))
             Column(Modifier.weight(1f)) {
                 Text(label, style = Eco.fonts.bodySmall, color = Eco.grey)
-                Text(if (selected == "Leaf" && label == "Avatar") "EcoSort" else selected.ifBlank { "Choose a category" },
+                Text(if (label == "Avatar") avatarLabel(selected) else selected.ifBlank { "Choose a category" },
                     style = if (hero) Eco.fonts.titleLarge else Eco.fonts.titleMedium,
                     color = if (hero || artwork) ink else Eco.pine)
             }
@@ -406,7 +416,7 @@ internal fun RecordChoice(
                 if (matches.isEmpty()) Caption("No matching items. Try a shorter search.")
                 if (hero || label == "Avatar" || label == "Favourite category") {
                     BoxWithConstraints(Modifier.fillMaxWidth().weight(1f, fill = false)) {
-                        val columns = if (maxWidth >= 316.dp && androidx.compose.ui.platform.LocalDensity.current.fontScale < 1.2f) 3 else 2
+                        val columns = if (this@BoxWithConstraints.maxWidth >= 316.dp && androidx.compose.ui.platform.LocalDensity.current.fontScale < 1.2f) 3 else 2
                         Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             options.chunked(columns).forEach { group ->
@@ -419,10 +429,11 @@ internal fun RecordChoice(
                                             shape = Eco.control, color = if (chosen) fill else Eco.white,
                                             border = BorderStroke(if (chosen) 2.dp else 1.dp, if (chosen) textColor else Eco.line)) {
                                             Column(Modifier.padding(vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                                if (option != "None") MaterialImage(option, Modifier.size(52.dp))
+                                                if (label == "Avatar") ProfileAvatar(option, Modifier.size(52.dp))
+                                                else if (option != "None") MaterialImage(option, Modifier.size(52.dp))
                                                 else Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { Text("—") }
                                                 Spacer(Modifier.height(6.dp))
-                                                Text(if (option == "Leaf") "EcoSort" else option, color = textColor, style = Eco.fonts.labelLarge)
+                                                Text(if (label == "Avatar") avatarLabel(option) else option, color = textColor, style = Eco.fonts.labelLarge)
                                             }
                                             if (chosen) Box(Modifier.padding(6.dp), contentAlignment = Alignment.TopEnd) {
                                                 Text("✓", color = Eco.white, modifier = Modifier.background(Eco.forest,

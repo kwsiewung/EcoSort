@@ -35,7 +35,7 @@ class ProfileActivity : EcoActivity() {
                     Row(Modifier.fillMaxWidth().padding(20.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        MaterialImage(previewAvatar, Modifier.size(76.dp))
+                        ProfileAvatar(previewAvatar, Modifier.size(76.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(saved.nickname.ifBlank { "Your EcoSort profile" },
                                 style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -53,7 +53,7 @@ class ProfileActivity : EcoActivity() {
                         androidx.activity.compose.BackHandler { editing = false; message = "" }
                         EcoField(name, { name = it }, label = { Text("Nickname") },
                             modifier = Modifier.fillMaxWidth(), singleLine = true)
-                        RecordChoice("Avatar", avatar, listOf("Leaf") + categories) { avatar = it }
+                        AvatarChoice(avatar) { avatar = it }
                         RecordChoice("Favourite category", favourite.ifBlank { "None" },
                             listOf("None") + categories) {
                             favourite = if (it == "None") "" else it

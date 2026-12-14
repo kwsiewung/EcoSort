@@ -16,6 +16,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
 import java.time.LocalDate
 import java.time.LocalTime
 import java.util.Locale
@@ -113,7 +115,11 @@ class RemindersActivity : EcoActivity() {
 
             SimplePage {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    ClayIllustration(true, Modifier.size(70.dp))
+                    Image(
+                        painter = painterResource(R.drawable.reminder_clock),
+                        contentDescription = null,
+                        modifier = Modifier.size(70.dp)
+                    )
                     Column {
                         Text("Your schedule", style = Eco.fonts.titleLarge)
                         Caption("Choose when to log your recycling.")

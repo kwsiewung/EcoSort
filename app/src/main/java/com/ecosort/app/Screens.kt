@@ -148,7 +148,7 @@ abstract class EcoActivity : ComponentActivity() {
                             style = if (root) Eco.fonts.headlineMedium else Eco.fonts.titleLarge)
                         if (home) IconButton(onClick = { go(ProfileActivity::class.java) },
                             modifier = Modifier.semantics { contentDescription = "Open profile" }) {
-                            MaterialImage(profile.avatar, Modifier.size(46.dp).background(Eco.forest, androidx.compose.foundation.shape.CircleShape).padding(2.dp).clip(androidx.compose.foundation.shape.CircleShape))
+                            ProfileAvatar(profile.avatar, Modifier.size(46.dp).background(Eco.sage, androidx.compose.foundation.shape.CircleShape).padding(2.dp).clip(androidx.compose.foundation.shape.CircleShape))
                         }
                     }
                 }, bottomBar = { if (root) BottomNavigation(active) }) { padding ->
@@ -175,12 +175,22 @@ fun EcoField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default
 ) {
     OutlinedTextField(
-        value = value, onValueChange = onValueChange, label = label,
-        modifier = modifier, placeholder = placeholder, trailingIcon = trailingIcon, leadingIcon = leadingIcon,
-        enabled = enabled, singleLine = singleLine, keyboardOptions = keyboardOptions,
+        value = value,
+        onValueChange = onValueChange,
+        label = label,
+        modifier = modifier,
+        placeholder = placeholder,
+        trailingIcon = trailingIcon,
+        leadingIcon = leadingIcon,
+        enabled = enabled,
+        singleLine = singleLine,
+        keyboardOptions = keyboardOptions,
         shape = Eco.control,
-        colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = Eco.white, unfocusedContainerColor = Eco.white,
-            unfocusedBorderColor = Eco.grey)
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = Eco.white,
+            unfocusedContainerColor = Eco.white,
+            unfocusedBorderColor = Eco.mint
+        )
     )
 }
 
