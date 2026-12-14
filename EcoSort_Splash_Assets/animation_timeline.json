@@ -1,0 +1,42 @@
+[
+  {
+    "start": 0,
+    "end": 0.5,
+    "action": "sprout"
+  },
+  {
+    "start": 0.5,
+    "end": 1.2,
+    "action": "bin entrance"
+  },
+  {
+    "start": 1.2,
+    "end": 2,
+    "action": "recyclables"
+  },
+  {
+    "start": 2,
+    "end": 2.7,
+    "action": "earth peek"
+  },
+  {
+    "start": 2.7,
+    "end": 3.3,
+    "action": "open arms and approach"
+  },
+  {
+    "start": 3.3,
+    "end": 4,
+    "action": "hug and particles"
+  },
+  {
+    "start": 4,
+    "end": 4.5,
+    "action": "brand reveal"
+  },
+  {
+    "start": 4.5,
+    "end": 5.2,
+    "action": "home transition"
+  }
+]

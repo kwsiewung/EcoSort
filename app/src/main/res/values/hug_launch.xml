@@ -1,0 +1,9 @@
+<resources>
+    <string name="hug_skip">Tap to skip</string>
+    <style name="EcoLaunchBase" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF4DD</item>
+        <item name="android:statusBarColor">#FFF4DD</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="EcoLaunch" parent="EcoLaunchBase" />
+</resources>

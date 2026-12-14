@@ -1,0 +1,380 @@
+[
+  {
+    "file": "sprites/bin_closed.png",
+    "source": "bin",
+    "crop": [
+      10,
+      26,
+      270,
+      290
+    ],
+    "size": [
+      260,
+      264
+    ]
+  },
+  {
+    "file": "sprites/bin_open.png",
+    "source": "bin",
+    "crop": [
+      277,
+      5,
+      529,
+      287
+    ],
+    "size": [
+      252,
+      282
+    ]
+  },
+  {
+    "file": "sprites/bin_happy.png",
+    "source": "bin",
+    "crop": [
+      529,
+      5,
+      775,
+      287
+    ],
+    "size": [
+      246,
+      282
+    ]
+  },
+  {
+    "file": "sprites/bin_wink.png",
+    "source": "bin",
+    "crop": [
+      780,
+      5,
+      1027,
+      287
+    ],
+    "size": [
+      247,
+      282
+    ]
+  },
+  {
+    "file": "sprites/bin_surprised.png",
+    "source": "bin",
+    "crop": [
+      1027,
+      5,
+      1268,
+      287
+    ],
+    "size": [
+      241,
+      282
+    ]
+  },
+  {
+    "file": "sprites/bin_filled.png",
+    "source": "bin",
+    "crop": [
+      1355,
+      298,
+      1766,
+      729
+    ],
+    "size": [
+      411,
+      431
+    ]
+  },
+  {
+    "file": "sprites/bottle.png",
+    "source": "bin",
+    "crop": [
+      36,
+      724,
+      164,
+      886
+    ],
+    "size": [
+      128,
+      162
+    ]
+  },
+  {
+    "file": "sprites/can.png",
+    "source": "bin",
+    "crop": [
+      175,
+      729,
+      303,
+      886
+    ],
+    "size": [
+      128,
+      157
+    ]
+  },
+  {
+    "file": "sprites/cardboard.png",
+    "source": "bin",
+    "crop": [
+      308,
+      729,
+      457,
+      886
+    ],
+    "size": [
+      149,
+      157
+    ]
+  },
+  {
+    "file": "sprites/sprout.png",
+    "source": "bin",
+    "crop": [
+      467,
+      739,
+      611,
+      886
+    ],
+    "size": [
+      144,
+      147
+    ]
+  },
+  {
+    "file": "sprites/leaf.png",
+    "source": "bin",
+    "crop": [
+      770,
+      744,
+      914,
+      886
+    ],
+    "size": [
+      144,
+      142
+    ]
+  },
+  {
+    "file": "sprites/heart.png",
+    "source": "bin",
+    "crop": [
+      1037,
+      739,
+      1222,
+      886
+    ],
+    "size": [
+      185,
+      147
+    ]
+  },
+  {
+    "file": "sprites/stars.png",
+    "source": "bin",
+    "crop": [
+      1222,
+      729,
+      1355,
+      886
+    ],
+    "size": [
+      133,
+      157
+    ]
+  },
+  {
+    "file": "sprites/earth_idle.png",
+    "source": "earth",
+    "crop": [
+      5,
+      21,
+      267,
+      267
+    ],
+    "size": [
+      262,
+      246
+    ]
+  },
+  {
+    "file": "sprites/earth_happy.png",
+    "source": "earth",
+    "crop": [
+      267,
+      15,
+      565,
+      267
+    ],
+    "size": [
+      298,
+      252
+    ]
+  },
+  {
+    "file": "sprites/earth_wink.png",
+    "source": "earth",
+    "crop": [
+      565,
+      10,
+      837,
+      267
+    ],
+    "size": [
+      272,
+      257
+    ]
+  },
+  {
+    "file": "sprites/earth_peek.png",
+    "source": "earth",
+    "crop": [
+      277,
+      293,
+      529,
+      467
+    ],
+    "size": [
+      252,
+      174
+    ]
+  },
+  {
+    "file": "sprites/earth_open_arms.png",
+    "source": "earth",
+    "crop": [
+      1396,
+      267,
+      1766,
+      477
+    ],
+    "size": [
+      370,
+      210
+    ]
+  },
+  {
+    "file": "sprites/earth_hug_final.png",
+    "source": "earth",
+    "crop": [
+      1396,
+      477,
+      1766,
+      852
+    ],
+    "size": [
+      370,
+      375
+    ]
+  },
+  {
+    "file": "sprites/hug_01.png",
+    "source": "hug",
+    "crop": [
+      0,
+      0,
+      431,
+      359
+    ],
+    "size": [
+      431,
+      359
+    ]
+  },
+  {
+    "file": "sprites/hug_02.png",
+    "source": "hug",
+    "crop": [
+      431,
+      0,
+      862,
+      359
+    ],
+    "size": [
+      431,
+      359
+    ]
+  },
+  {
+    "file": "sprites/hug_03.png",
+    "source": "hug",
+    "crop": [
+      862,
+      0,
+      1263,
+      359
+    ],
+    "size": [
+      401,
+      359
+    ]
+  },
+  {
+    "file": "sprites/hug_04.png",
+    "source": "hug",
+    "crop": [
+      1263,
+      0,
+      1774,
+      359
+    ],
+    "size": [
+      511,
+      359
+    ]
+  },
+  {
+    "file": "sprites/hug_05.png",
+    "source": "hug",
+    "crop": [
+      0,
+      436,
+      431,
+      809
+    ],
+    "size": [
+      431,
+      373
+    ]
+  },
+  {
+    "file": "sprites/hug_06.png",
+    "source": "hug",
+    "crop": [
+      431,
+      436,
+      862,
+      809
+    ],
+    "size": [
+      431,
+      373
+    ]
+  },
+  {
+    "file": "sprites/hug_07.png",
+    "source": "hug",
+    "crop": [
+      862,
+      436,
+      1263,
+      809
+    ],
+    "size": [
+      401,
+      373
+    ]
+  },
+  {
+    "file": "sprites/hug_08.png",
+    "source": "hug",
+    "crop": [
+      1263,
+      436,
+      1774,
+      809
+    ],
+    "size": [
+      511,
+      373
+    ]
+  }
+]

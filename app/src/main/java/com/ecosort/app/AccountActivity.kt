@@ -75,7 +75,7 @@ internal fun Strength(password: String) {
         password.length >= 12 && variety >= 3 -> 2
         else -> 1
     }
-    Text(listOf("Too short · Use at least 8 characters", "Try a longer mix of letters and numbers",
+    Text(listOf("Too short Â· Use at least 8 characters", "Try a longer mix of letters and numbers",
         "Good length and variety")[level], style = Eco.fonts.bodyMedium,
         color = if (level == 0) Eco.error else Eco.forest)
 }
@@ -89,6 +89,7 @@ private enum class Entry(val title: String, val subtitle: String) {
 }
 
 class AccountActivity : ComponentActivity() {
+    private val intro = HugIntro()
     private var resumeCount by mutableIntStateOf(0)
     private val cooldowns by lazy { getSharedPreferences("verification_mail", MODE_PRIVATE) }
 
@@ -118,10 +119,13 @@ class AccountActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val showIntro = IntroLaunch.claim(savedInstanceState == null && !intent.getBooleanExtra("guestLogin", false))
+        if (showIntro) IntroLaunch.nativeExit(this)
         val auth = AccountSession.auth(this)
         val active = AccountSession.active(this)
         val fromGuest = intent.getBooleanExtra("guestLogin", false) && active == ""
         if (!fromGuest && active != null && (active.isNotEmpty() || auth?.currentUser == null)) {
+            IntroLaunch.pendingHome = showIntro
             AccountSession.restart(this, WelcomeActivity::class.java)
             return
         }
@@ -137,6 +141,7 @@ class AccountActivity : ComponentActivity() {
                 }
             }
         }
+        if (showIntro) intro.attach(this)
     }
 
     @Composable
@@ -224,7 +229,7 @@ class AccountActivity : ComponentActivity() {
             val nickname = name.trim()
             error = when {
                 page != Entry.Verify && !Patterns.EMAIL_ADDRESS.matcher(address).matches() -> "Enter a valid email address."
-                page == Entry.Register && nickname.length !in 1..30 -> "Enter a display name of 1–30 characters."
+                page == Entry.Register && nickname.length !in 1..30 -> "Enter a display name of 1â€“30 characters."
                 page == Entry.Register && (password.length < 8 || password.isBlank()) -> "Use at least 8 characters."
                 page == Entry.Register && password != confirm -> "Passwords do not match."
                 page == Entry.Login && password.isEmpty() -> "Enter your password."
@@ -302,7 +307,7 @@ class AccountActivity : ComponentActivity() {
                         Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Image(painterResource(R.drawable.welcome_earth_hug), null,
-                                Modifier.size(176.dp).clip(CircleShape))
+                                intro.anchor(Modifier.size(176.dp).clip(CircleShape)))
                             Text("EcoSort", style = Eco.fonts.displaySmall, color = Eco.pine)
                             Text(page.subtitle, textAlign = TextAlign.Center, color = Eco.pine)
                         }

@@ -15,13 +15,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 class WelcomeActivity : EcoActivity() {
+    private val intro = HugIntro()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (isFinishing) return
+        val play = IntroLaunch.takeHome() && savedInstanceState == null
         val repository = RecyclingRecordRepository(this)
         screen("EcoSort", home = true) {
             val records by repository.records.collectAsState(initial = null)
-            GuestImport(repository, firstLogin = true)
+            if (!intro.playing) GuestImport(repository, firstLogin = true)
             SimplePage {
                 Surface(shape = Eco.hero, color = Eco.mint) {
                     Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -32,7 +34,7 @@ class WelcomeActivity : EcoActivity() {
                                 Text("Give everyday items a second life.", color = Eco.pine, style = Eco.fonts.bodyLarge)
                             }
                             Image(painterResource(R.drawable.welcome_earth_hug), null,
-                                Modifier.fillMaxWidth(.34f).aspectRatio(1f).clip(androidx.compose.foundation.shape.CircleShape))
+                                intro.anchor(Modifier.fillMaxWidth(.34f).aspectRatio(1f).clip(androidx.compose.foundation.shape.CircleShape)))
                         }
                         EcoActionButton(R.drawable.action_add, "Log recycling", { go(AddRecordActivity::class.java) },
                             Modifier.fillMaxWidth(), tone = ActionTone.Primary)
@@ -69,6 +71,7 @@ class WelcomeActivity : EcoActivity() {
                 }
             }
         }
+        if (play) intro.attach(this)
         openRequestedTab(intent)
     }
 
