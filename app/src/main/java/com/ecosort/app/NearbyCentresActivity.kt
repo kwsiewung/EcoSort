@@ -155,7 +155,8 @@ class NearbyCentresActivity : EcoActivity() {
                 .sortedBy { centre -> position?.let { tracker.distance(it, centre) } ?: 0f }
             SimplePage {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Caption("Demo centres in Kuching · Enter a starting point to compare distances.")
+                    Caption("Use your location or enter a starting point to see how far away each centre is.")
+                    Caption("Tap Log recycling on a centre card to include that centre in your record.")
                     EcoField(address, { address = it; current = null; status = "" }, label = { Text("Town or address") },
                         placeholder = { Text("e.g. Kuching, Sarawak") },
                         modifier = Modifier.fillMaxWidth(), enabled = !loading, singleLine = true)

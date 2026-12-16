@@ -229,7 +229,22 @@ class AddRecordActivity : EcoActivity() {
                     ) {
                         EcoSection {
                             Text("What are you recycling?", style = Eco.fonts.titleLarge)
-                            RecordChoice("Category", category, categoriesForCentre(centre), Modifier.fillMaxWidth(), R.drawable.action_category) {
+                            EcoField(
+                                value = centre,
+                                onValueChange = { newLocation ->
+                                    centre = newLocation
+                                    if (category.isNotBlank() && category !in categoriesForCentre(newLocation.trim())) {
+                                        category = ""
+                                        itemName = ""
+                                    }
+                                },
+                                label = { Text("Location (optional)") },
+                                placeholder = { Text("e.g. Home or a recycling centre") },
+                                modifier = Modifier.fillMaxWidth(),
+                                enabled = !saving,
+                                singleLine = true
+                            )
+                            RecordChoice("Category", category, categoriesForCentre(centre.trim()), Modifier.fillMaxWidth(), R.drawable.action_category) {
                                 if (category != it) itemName = ""
                                 category = it
                                 if (!manual || unit !in unitsFor(it)) {
@@ -313,7 +328,7 @@ class AddRecordActivity : EcoActivity() {
                             }
                             saving = true
                             val selectedPhoto = photo
-                            val saveRecord = suspend { repository.save(id, category, quantity, unit, date, centre, selectedPhoto, itemName) }
+                            val saveRecord = suspend { repository.save(id, category, quantity, unit, date, centre.trim(), selectedPhoto, itemName) }
                             scope.launch {
                                 try {
                                     saveRecord()

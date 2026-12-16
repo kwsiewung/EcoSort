@@ -146,6 +146,15 @@ abstract class EcoActivity : ComponentActivity() {
                         }
                         Text(title, Modifier.weight(1f).semantics { heading() }, color = Eco.pine,
                             style = if (root) Eco.fonts.headlineMedium else Eco.fonts.titleLarge)
+                        if (home) {
+                            IconButton(onClick = { go(RemindersActivity::class.java) }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_bell),
+                                    contentDescription = "Open recycling reminders",
+                                    tint = Eco.forest
+                                )
+                            }
+                        }
                         if (home) IconButton(onClick = { go(ProfileActivity::class.java) },
                             modifier = Modifier.semantics { contentDescription = "Open profile" }) {
                             ProfileAvatar(profile.avatar, Modifier.size(46.dp).background(Eco.sage, androidx.compose.foundation.shape.CircleShape).padding(2.dp).clip(androidx.compose.foundation.shape.CircleShape))
@@ -189,7 +198,7 @@ fun EcoField(
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = Eco.white,
             unfocusedContainerColor = Eco.white,
-            unfocusedBorderColor = Eco.mint
+            unfocusedBorderColor = Eco.grey
         )
     )
 }
